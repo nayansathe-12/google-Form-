@@ -91,7 +91,8 @@ public class TestCases {
      * Initializes Chrome browser with logging
      * before executing test cases.
      */
-    @BeforeTest
+    
+    @BeforeTest(alwaysRun = true)
     public void startBrowser() {
         // 1. REMOVE or COMMENT OUT any System.setProperty line
         // System.setProperty("webdriver.chrome.driver", ""); 
