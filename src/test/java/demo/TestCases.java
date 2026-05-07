@@ -25,6 +25,8 @@ import demo.wrappers.Wrappers;
  */
 public class TestCases {
 
+    private static final boolean True = false;
+
     // ChromeDriver instance used to control the browser
     ChromeDriver driver;
 
@@ -91,30 +93,32 @@ public class TestCases {
      * Initializes Chrome browser with logging
      * before executing test cases.
      */
-    
-    @BeforeTest(alwaysRun = true)
+    @BeforeTest(alwaysRun = True)
     public void startBrowser() {
-        // 1. REMOVE or COMMENT OUT any System.setProperty line
-        // System.setProperty("webdriver.chrome.driver", ""); 
-    
+
+        // Configure logging properties
+        System.setProperty("java.util.logging.config.file", "logging.properties");
+
         ChromeOptions options = new ChromeOptions();
-        
-        // 2. Explicitly point to the Chrome binary location
-        options.setBinary("/usr/bin/google-chrome");
-    
-        // 3. Keep the essential flags for the Linux environment
-        options.addArguments("--headless=new");
-        options.addArguments("--no-sandbox");
-        options.addArguments("--disable-dev-shm-usage");
+        LoggingPreferences logs = new LoggingPreferences();
+
+        // Enable browser and driver logs
+        logs.enable(LogType.BROWSER, Level.ALL);
+        logs.enable(LogType.DRIVER, Level.ALL);
+
+        options.setCapability("goog:loggingPrefs", logs);
         options.addArguments("--remote-allow-origins=*");
-    
-        // 4. Initialize driver (Selenium Manager will now fetch the correct 132 driver)
+
+        // Set ChromeDriver log file location
+        System.setProperty(
+            ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
+            "build/chromedriver.log"
+        );
+
+        // Launch Chrome browser
         driver = new ChromeDriver(options);
-        
         driver.manage().window().maximize();
-        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     }
-    
 
     /**
      * Closes the browser after test execution

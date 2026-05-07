@@ -1,6 +1,6 @@
-[1778167434.464][INFO]: Starting ChromeDriver 112.0.5615.49 (bd2a7bcb881c11e8cfe3078709382934e3916914-refs/branch-heads/5615@{#936}) on port 31046
-[1778167434.464][INFO]: Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
-[1778167434.695][INFO]: [194e84af0cef390b893b3e09ea47a653] COMMAND InitSession {
+[1778172116.187][INFO]: Starting ChromeDriver 112.0.5615.49 (bd2a7bcb881c11e8cfe3078709382934e3916914-refs/branch-heads/5615@{#936}) on port 25571
+[1778172116.187][INFO]: Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.
+[1778172116.497][INFO]: [382a7a458f3686a6f6e43b6d20cc13ec] COMMAND InitSession {
    "capabilities": {
       "firstMatch": [ {
          "browserName": "chrome",
@@ -16,7 +16,7 @@
       } ]
    }
 }
-[1778167434.695][INFO]: Populating Preferences file: {
+[1778172116.498][INFO]: Populating Preferences file: {
    "alternate_error_pages": {
       "enabled": false
    },
@@ -69,7 +69,7 @@
       "enabled": false
    }
 }
-[1778167434.698][INFO]: Populating Local State file: {
+[1778172116.502][INFO]: Populating Local State file: {
    "background_mode": {
       "enabled": false
    },
@@ -79,7 +79,7 @@
       }
    }
 }
-[1778167434.702][INFO]: Launching chrome: /usr/bin/google-chrome --allow-pre-commit-input --disable-background-networking --disable-client-side-phishing-detection --disable-default-apps --disable-hang-monitor --disable-popup-blocking --disable-prompt-on-repost --disable-sync --enable-automation --enable-blink-features=ShadowDOMV0 --enable-logging --log-level=0 --no-first-run --no-service-autorun --password-store=basic --remote-allow-origins=* --remote-debugging-port=0 --test-type=webdriver --use-mock-keychain --user-data-dir=/tmp/.org.chromium.Chromium.uAERnB data:,
-[1778167434.811][INFO]: [194e84af0cef390b893b3e09ea47a653] RESPONSE InitSession ERROR unknown error: Chrome failed to start: exited abnormally.
+[1778172116.502][INFO]: Launching chrome: /usr/bin/google-chrome --allow-pre-commit-input --disable-background-networking --disable-client-side-phishing-detection --disable-default-apps --disable-hang-monitor --disable-popup-blocking --disable-prompt-on-repost --disable-sync --enable-automation --enable-blink-features=ShadowDOMV0 --enable-logging --log-level=0 --no-first-run --no-service-autorun --password-store=basic --remote-allow-origins=* --remote-debugging-port=0 --test-type=webdriver --use-mock-keychain --user-data-dir=/tmp/.org.chromium.Chromium.U3g0jI data:,
+[1778172116.661][INFO]: [382a7a458f3686a6f6e43b6d20cc13ec] RESPONSE InitSession ERROR unknown error: Chrome failed to start: exited abnormally.
   (unknown error: DevToolsActivePort file doesn't exist)
   (The process started from chrome location /usr/bin/google-chrome is no longer running, so ChromeDriver is assuming that Chrome has crashed.)
