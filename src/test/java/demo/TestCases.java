@@ -37,7 +37,7 @@ public class TestCases {
      * testCase01 automates the complete Google Form submission
      * including text fields, radio buttons, dropdowns, date, and time.
      */
-
+    // test method to fill the form and submit
     @Test
     public void testCase01() throws InterruptedException {
 
@@ -65,10 +65,14 @@ public class TestCases {
         wrappers.selectSubjects(driver, subjectsTobeSelected);
 
         // Select salutation from dropdown
+        Thread.sleep(2000);
         wrappers.selectAdress(driver, "Mrs");
+        System.out.println("Salutation selected successfully");
 
         // Select date as current date minus given days
+        Thread.sleep(2000);
         wrappers.selectDate(driver, 7);
+        System.out.println("Date selected successfully");
 
         // Set hour and minute values
         wrappers.setTime(driver, "07", "30");
