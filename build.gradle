@@ -25,8 +25,7 @@ buildDir = 'build'
 test {
     useTestNG() {
         useDefaultListeners = true
-        suites  "src/test/resources/Testng.xml"
-     
+        suites  "src/test/java/demo/resources/testng.xml"
         
     }
 
