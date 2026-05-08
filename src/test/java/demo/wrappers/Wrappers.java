@@ -43,15 +43,14 @@ public class Wrappers {
     public void selectExperience(WebDriver driver, String experience) {
 
         WebElement exp = driver.findElement(
-            By.xpath("//span[@class='H2Gmcc tyNBNd']//span[contains(text(),'" + experience + "')]")
-        );
+                By.xpath("//span[@class='H2Gmcc tyNBNd']//span[contains(text(),'" + experience + "')]"));
         clickOnBtn(driver, exp);
     }
 
     public void selectSubjects(WebDriver driver, List<String> expectedSubjects) {
 
-        List<WebElement> allSubjects =
-            driver.findElements(By.xpath("//div[@class='ulDsOb']/span[contains(@class,'n5vBHf')]"));
+        List<WebElement> allSubjects = driver
+                .findElements(By.xpath("//div[@class='ulDsOb']/span[contains(@class,'n5vBHf')]"));
 
         for (WebElement subject : allSubjects) {
             if (expectedSubjects.contains(subject.getText())) {
@@ -64,15 +63,14 @@ public class Wrappers {
 
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
 
-        WebElement choose =
-            wait.until(ExpectedConditions.elementToBeClickable(
+        WebElement choose = wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//span[@class='vRMGwf oJeWuf'][text()='Choose']")));
 
         clickOnBtn(driver, choose);
         Thread.sleep(2000);
 
-        List<WebElement> options =
-            driver.findElements(By.xpath("//div[contains(@class,'ncFHed')]//div[contains(@class,'OIC90c')]"));
+        List<WebElement> options = driver
+                .findElements(By.xpath("//div[contains(@class,'ncFHed')]//div[contains(@class,'OIC90c')]"));
 
         for (WebElement option : options) {
             if (option.getText().equals(givenAddress)) {
@@ -85,8 +83,7 @@ public class Wrappers {
     public void selectDate(WebDriver driver, int givenDay) {
 
         LocalDate date = LocalDate.now().minusDays(givenDay);
-        String formattedDate =
-            date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
+        String formattedDate = date.format(DateTimeFormatter.ofPattern("dd-MM-yyyy"));
 
         WebElement dateInput = driver.findElement(By.xpath("//input[@type='date']"));
         dateInput.sendKeys(formattedDate);

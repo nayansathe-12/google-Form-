@@ -4,33 +4,39 @@ plugins {
     id 'checkstyle'
 }
 
-group 'org.example'
-version '1.0-SNAPSHOT'
+group = 'org.example'
+version = '1.0-SNAPSHOT'
 
 repositories {
     mavenCentral()
 }
 
 dependencies {
-    // Standard dependencies
-    implementation 'org.seleniumhq.selenium:selenium-java:4.11.0'
-    implementation 'org.testng:testng:7.7.0'
 
-    // WebDriverManager dependency
-    implementation 'io.github.bonigarcia:webdrivermanager:5.8.0'
+    // Selenium
+    implementation 'org.seleniumhq.selenium:selenium-java:4.21.0'
+
+   
+
+    // TestNG
+    testImplementation 'org.testng:testng:7.10.2'
 }
 
 buildDir = 'build'
 
 test {
+
     useTestNG() {
         useDefaultListeners = true
-        suites "src/test/resources/testng.xml"
+        suites "src/test/java/demo/resources/testng.xml"
     }
+
 
     afterSuite { desc, result ->
         if (!desc.parent) {
+
             println "\nTEST RESULT: ${result.resultType}"
+
             println "TEST SUMMARY: RAN ${result.testCount} TESTS, " +
                     "${result.successfulTestCount} SUCCEEDED, " +
                     "${result.failedTestCount} FAILED, " +
@@ -39,30 +45,45 @@ test {
     }
 
     testLogging {
+
         events "PASSED", "SKIPPED", "FAILED", "STANDARD_OUT", "STANDARD_ERROR"
+
         exceptionFormat = 'full'
+
         showStackTraces = true
     }
 
-    testLogging.showStandardStreams = true
-    test.outputs.upToDateWhen { false }
+    testLogging.showStandardStreams = true  
 
-    dependsOn assemble
-    mustRunAfter clean
+    outputs.upToDateWhen { false }
 }
 
 mainClassName = 'demo.App'
 
 checkstyle {
+
     toolVersion = '8.45'
-    config = rootProject.resources.text.fromFile('__CRIO__/checkstyle.xml')
+
+    config = resources.text.fromFile('__CRIO__/checkstyle.xml')
+
     sourceSets = [sourceSets.test]
+
     ignoreFailures = true
 }
 
 tasks.withType(Checkstyle) {
+
     reports {
+
         xml.required = true
+
         html.required = false
     }
+}
+
+test {
+
+    dependsOn assemble
+
+    mustRunAfter clean
 }

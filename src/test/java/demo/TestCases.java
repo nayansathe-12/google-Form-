@@ -37,6 +37,7 @@ public class TestCases {
      * testCase01 automates the complete Google Form submission
      * including text fields, radio buttons, dropdowns, date, and time.
      */
+    // Test
     @Test
     public void testCase01() throws InterruptedException {
 
@@ -45,8 +46,7 @@ public class TestCases {
 
         // Navigate to the Google Form URL
         driver.get(
-            "https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform"
-        );
+                "https://docs.google.com/forms/d/e/1FAIpQLSep9LTMntH5YqIXa5nkiPKSs283kdwitBBhXWyZdAS-e4CxBQ/viewform");
 
         // Wait for the page to load completely
         Thread.sleep(4000);
@@ -82,8 +82,7 @@ public class TestCases {
 
         // Wait for success message after submission
         WebElement successMsg = wait.until(
-            ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='vHW8K']"))
-        );
+                ExpectedConditions.visibilityOfElementLocated(By.xpath("//div[@class='vHW8K']")));
 
         // Print success confirmation message
         System.out.println(successMsg.getText());
@@ -111,9 +110,8 @@ public class TestCases {
 
         // Set ChromeDriver log file location
         System.setProperty(
-            ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
-            "build/chromedriver.log"
-        );
+                ChromeDriverService.CHROME_DRIVER_LOG_PROPERTY,
+                "build/chromedriver.log");
 
         // Launch Chrome browser
         driver = new ChromeDriver(options);
