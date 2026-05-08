@@ -25,7 +25,9 @@ buildDir = 'build'
 test {
     useTestNG() {
         useDefaultListeners = true
-        suites "src/test/resources/testng.xml"
+        suites  "src/test/resources/Testng.xml"
+     
+        
     }
 
     afterSuite { desc, result ->
